@@ -7,6 +7,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Condition="'$(TargetFramework)' != 'net11.0-windows'" Include="System.Text.Json" Version="10.0.16" />
+    <PackageReference Condition="'$(TargetFramework)' == 'net11.0-windows'" Include="System.Text.Json" Version="11.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\src\NuExt.System.Data.SQLite.csproj" />
   </ItemGroup>
 
